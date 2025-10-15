@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lista de Tareas - localStorage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Lista de Tareas</h1>
+
+    <form id="task-form">
+      <input id="task-input" type="text" placeholder="Escribe una tarea..." required />
+      <button id="add-btn" type="submit">Agregar</button>
+    </form>
+
+    <section>
+      <h2>Tareas</h2>
+      <ul id="task-list"></ul>
+    </section>
+  </main>
+
+  <!-- 🔥 Este template es clave para que funcione Editar -->
+  <template id="task-item-template">
+    <li class="task-item">
+      <span class="task-text"></span>
+      <div class="actions">
+        <button class="edit-btn" type="button">Editar</button>
+        <button class="delete-btn" type="button">Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

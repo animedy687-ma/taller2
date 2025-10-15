@@ -1,0 +1,212 @@
+/* ---------- ESTILOS BASE ---------- */
+:root {
+  --bg: #1a1a1a;
+  --card: #242424;
+  --text: #f5f5f5;
+  --primary: #4caf50;
+  --secondary: #1976d2;
+  --danger: #e53935;
+  --muted: #999;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+}
+
+/* ---------- TITULOS ---------- */
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+  margin-top: 1.5rem;
+  color: var(--text);
+}
+
+/* ---------- FORMULARIO ---------- */
+form {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+#task-input {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #111;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+#task-input::placeholder {
+  color: var(--muted);
+}
+
+#add-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#add-btn:hover {
+  background: #43a047;
+}
+
+/* ---------- LISTA DE TAREAS ---------- */
+ul#task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.6rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.task-item:hover {
+  background: #222;
+  transform: scale(1.01);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+/* ---------- BOTONES DE ACCIÓN ---------- */
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.actions button:hover {
+  transform: scale(1.05);
+}
+
+/* Colores específicos */
+.edit-btn {
+  background: var(--secondary);
+}
+.edit-btn:hover {
+  background: #1565c0;
+}
+
+.delete-btn {
+  background: var(--danger);
+}
+.delete-btn:hover {
+  background: #c62828;
+}
+
+.save-edit-btn {
+  background: var(--primary);
+}
+.save-edit-btn:hover {
+  background: #43a047;
+}
+
+.cancel-edit-btn {
+  background: #555;
+}
+.cancel-edit-btn:hover {
+  background: #444;
+}
+
+/* ---------- INPUT DE EDICIÓN ---------- */
+.task-input-edit {
+  flex: 1;
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #111;
+  color: var(--text);
+  margin-right: 0.5rem;
+}
+
+/* ---------- VACÍO ---------- */
+#task-list li {
+  list-style: none;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  #add-btn {
+    width: 100%;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions button {
+    flex: 1 1 48%;
+  }
+}
